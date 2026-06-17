@@ -1,0 +1,17 @@
+{
+  "short_name": "OMDbApp",
+  "name": "OMDb Movie Search - TLOU",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3658/3658959.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#121212",
+  "theme_color": "#1a1a1a",
+  "display": "standalone",
+  "orientation": "portrait"
+}

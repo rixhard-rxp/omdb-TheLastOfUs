@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Explorador OMDb - The Last of Us</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="manifest" th:href="@{/manifest.json}">
+    
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    
+    <script th:src="@{/app.js}" defer></script>
+</head>
+<body>
+
+    <div class="contenedor">
+        
+        <div class="header">
+            <h1>Explorador OMDb</h1>
+            <p>Palabra Clave: The Last of Us</p>
+        </div>
+
+        <form th:action="@{/}" method="get" class="filtro-container">
+            
+            <div class="grupo-filtro">
+                <label for="tipo">Contenido</label>
+                <select name="tipo" id="tipo">
+                    <option value="">Cualquiera</option>
+                    <option value="movie" th:selected="${tipoSeleccionado == 'movie'}">Películas</option>
+                    <option value="series" th:selected="${tipoSeleccionado == 'series'}">Series</option>
+                    <option value="episode" th:selected="${tipoSeleccionado == 'episode'}">Episodios</option>
+                    <option value="game" th:selected="${tipoSeleccionado == 'game'}">Videojuegos</option>
+                </select>
+            </div>
+
+            <div class="grupo-filtro">
+                <label for="anio">Año de Lanzamiento</label>
+                <select name="anio" id="anio">
+                    <option value="">Todos los años</option>
+                    <option th:each="year : ${#numbers.sequence(2013, 2025)}" 
+                            th:value="${year}" 
+                            th:text="${year}"
+                            th:selected="${anioSeleccionado == '__${year}__'}">
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-buscar">Filtrar</button>
+        </form>
+
+        <div class="contador">
+            Resultados encontrados: <span th:text="${total}">0</span>
+        </div>
+
+        <div class="grid-resultados">
+            <div class="tarjeta" th:each="pelicula : ${peliculas}">
+                
+                <div class="poster-container">
+                    <img th:src="${pelicula.poster != 'N/A' ? pelicula.poster : 'https://via.placeholder.com/220x310?text=Sin+Poster'}" alt="Poster">
+                </div>
+                
+                <div class="info-container">
+                    <div>
+                        <h3 th:text="${pelicula.titulo}">Título</h3>
+                        <p>Año <span th:text="${pelicula.anio}">2023</span></p>
+                    </div>
+                    <a th:href="@{/detalle(id=${pelicula.imdbId})}" class="btn-detalle">Detalles</a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

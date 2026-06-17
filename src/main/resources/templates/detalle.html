@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de Contenido - OMDb</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <link rel="manifest" th:href="@{/manifest.json}">
+    
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    
+    <script th:src="@{/app.js}" defer></script>
+</head>
+<body>
+
+    <div class="contenedor">
+        
+        <a th:href="@{/}" class="btn-volver">← Volver al explorador</a>
+
+        <div class="detalle-container" th:if="${detalle != null}">
+            
+            <div class="detalle-poster">
+                <img th:src="${detalle.poster != 'N/A' ? detalle.poster : 'https://via.placeholder.com/300x450?text=Sin+Poster'}" alt="Póster Detalle">
+            </div>
+
+            <div class="detalle-info">
+                <h2 th:text="${detalle.titulo}">Título de la obra</h2>
+                <div class="anio-badge" th:text="${detalle.anio}">2023</div>
+
+                <table class="tabla-tecnica">
+                    <tr>
+                        <td class="label">Estreno</td>
+                        <td class="valor" th:text="${detalle.estreno}">01 Jan 2023</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Duración</td>
+                        <td class="valor" th:text="${detalle.duracion}">60 min</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Género</td>
+                        <td class="valor" th:text="${detalle.genero}">Drama, Sci-Fi</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Director</td>
+                        <td class="valor" th:text="${detalle.director}">Craig Mazin</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Actores</td>
+                        <td class="valor" th:text="${detalle.actores}">Pedro Pascal, Bella Ramsey</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Trama</td>
+                        <td class="valor trama-texto" th:text="${detalle.trama}">Descripción detallada de la trama...</td>
+                    </tr>
+                    <tr>
+                        <td class="label">IMDb Rating</td>
+                        <td class="valor">
+                            <span class="calificacion-destacada" th:text="${detalle.calificacion}">8.8</span> / 10
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+
+        <div class="filtro-container" th:unless="${detalle != null}">
+            <p style="color: #ff6b6b; font-weight: bold;">No se pudo cargar la información detallada de este contenido.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
