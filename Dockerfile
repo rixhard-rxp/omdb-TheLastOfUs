@@ -7,4 +7,6 @@ RUN ./mvnw clean package -DskipTests
 FROM eclipse-temurin:21-jre-jammy
 COPY --from=build /target/*.jar app.jar
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+
+# Forzamos a que Java escuche en el puerto dinámico de Render y no se apague
+CMD ["java", "-Dserver.port=${PORT:8080}", "-jar", "app.jar"]
