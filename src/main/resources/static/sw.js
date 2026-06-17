@@ -29,17 +29,23 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Intercepta las peticiones para permitir funcionamiento offline básico
-// Interceptar peticiones para permitir funcionamiento offline con o sin filtros
 self.addEventListener('fetch', (e) => {
-  e.respondWith(
-    // ignoreSearch: true hace que /?tipo=game cargue el '/' que está guardado en caché
-    caches.match(e.request, { ignoreSearch: true }).then((cachedResponse) => {
-      // Si está en caché lo devuelve, si no, intenta ir a internet
-      return cachedResponse || fetch(e.request).catch(() => {
-        // Si no hay internet ni caché, responde con un estado vacío controlado
-        return null;
-      });
-    })
-  );
+  const url = new URL(e.request.url);
+
+  // SI ES UN ARCHIVO ESTÁTICO (CSS o Imágenes), se busca en caché para soporte offline
+  if (url.pathname.endsWith('.css') || url.pathname.includes('flaticon.com')) {
+    e.respondWith(
+      caches.match(e.request).then((cachedResponse) => {
+        return cachedResponse || fetch(e.request);
+      })
+    );
+  } else {
+    // PARA TODO LO DEMÁS (Filtros, páginas, controladores de Java), vamos directo a Internet
+    e.respondWith(
+      fetch(e.request).catch(() => {
+        // Solo si se cae el internet por completo, intentamos responder con la raíz del caché
+        return caches.match('/', { ignoreSearch: true });
+      })
+    );
+  }
 });
