@@ -7,3 +7,6 @@ RUN ./mvnw clean package -DskipTests
 FROM eclipse-temurin:21-jre-jammy
 COPY --from=build /target/*.jar app.jar
 EXPOSE 8080
+
+# Comando correcto para el puerto dinámico de Render
+CMD ["java", "-Dserver.port=${PORT:8080}", "-jar", "app.jar"]
