@@ -7,7 +7,7 @@ import org.springframework.web.client.RestTemplate;
 @Service
 public class OmdbService {
 
-    private final String API_KEY = "20cae849";
+    private final String API_KEY = System.getenv("API_KEY") != null ? System.getenv("API_KEY") : "20cae849";
 
     private final String BASE_URL = "https://www.omdbapi.com/";
 
